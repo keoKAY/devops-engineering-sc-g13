@@ -1,0 +1,6 @@
+default_user: 
+  name: deploy-agent 
+  password: secure123
+database: 
+  user: postgres-admin 
+  password: postgres123 

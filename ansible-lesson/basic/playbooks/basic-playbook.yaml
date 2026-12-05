@@ -2,6 +2,10 @@
 - name: Basic Playbook 
   hosts: worker1
   become: true # sudo 
+  vars_files: 
+    -  ../vars/basic.yaml
+
+
   tasks: 
     - name: Update APT 
       apt: 
@@ -12,3 +16,14 @@
           - nginx
           - fish 
         state: present
+
+    - name: Debug database value 
+      debug:  
+        msg: "Database Username: {{database.user}}, Password: {{database.password}}"
+    - name: Create Default User 
+      user: 
+        name: "{{default_user.name}}"
+        password: "{{default_user.password |password_hash('sha512') }}"
+        shell: /bin/bash # default shell 
+        groups: docker 
+        createhome: yes # /home/deploy-agent

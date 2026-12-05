@@ -1,0 +1,13 @@
+- name: Basic Playbook 
+  hosts: worker1
+  become: true # sudo 
+  tasks: 
+    - name: Update APT 
+      apt: 
+        update_cache: true 
+    - name: Install nginx and fish 
+      apt: 
+        name: 
+          - nginx
+          - fish 
+        state: present

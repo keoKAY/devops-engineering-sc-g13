@@ -19,3 +19,23 @@ ansible -i inventory.ini worker1 -m apt -a "name=nginx state=present"
 
 ansible-playbook -i inventory.ini playbooks/basic-playbook.yaml
 ``` 
+
+
+When working with variables, if you want to encrypt your variable, 
+you will need to use the ansible-vault commands
+
+```bash 
+ansible-vault create your-file-name.yaml 
+ansible-vault encrypt basic.yaml 
+# enter password (vault password )
+ansible-vault view basic.yaml 
+ansible-vault decrypt basic.yaml 
+
+
+ansible-playboook playbook.yaml --ask-vault-pass
+# you will need to enter the password
+ansible-playbook playbooks/demo-vault.yaml
+ --vault-password-file vault-pass.txt 
+
+# password will be read from the vault-pass.txt file 
+```  

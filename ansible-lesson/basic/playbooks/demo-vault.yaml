@@ -1,0 +1,13 @@
+#Filename: demo-vault.yaml is a playbook 
+- name: Basic Playbook 
+  hosts: worker1
+  become: true # sudo 
+  vars_files: 
+    -  ../vars/basic.yaml # encrypted 
+  tasks: 
+    - name: Debug database value 
+      debug:  
+        msg: "Database Username: {{database.user}}, Password: {{database.password}}"
+    - name: Debug user value 
+      debug: 
+        msg: "Username is : {{default_user.name}}, Password: {{default_user.password}}"

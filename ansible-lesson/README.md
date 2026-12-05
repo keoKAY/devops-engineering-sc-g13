@@ -12,6 +12,10 @@ ssh-keygen -R 34.87.19.250
 # to test if we can use ansible to instruct the host machine 
 # -m = module
 cd basic 
+# adhoc command
 ansible -i inventory.ini worker1 -m ping
+ansible -i inventory.ini worker1 -m command -a "uptime"
+ansible -i inventory.ini worker1 -m apt -a "name=nginx state=present"
+
 ansible-playbook -i inventory.ini playbooks/basic-playbook.yaml
 ``` 

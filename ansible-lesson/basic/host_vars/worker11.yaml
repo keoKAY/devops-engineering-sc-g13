@@ -1,0 +1,6 @@
+default_user: 
+  name: worker-agent 
+  password: worker123
+database: 
+  user: worker-admin 
+  password: postgres123worker 

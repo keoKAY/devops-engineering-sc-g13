@@ -2,15 +2,15 @@
 - name: Basic Playbook 
   hosts: worker1
   become: true # sudo 
-  vars_files: 
-    -  ../vars/basic.yaml
-
-
+  # vars_files: 
+  #   -  ../vars/basic.yaml
   tasks: 
-    - name: Update APT 
+    - name: Update APT
+      when: false  
       apt: 
         update_cache: true 
     - name: Install nginx and fish 
+      when: false 
       apt: 
         name: 
           - nginx
@@ -20,7 +20,8 @@
     - name: Debug database value 
       debug:  
         msg: "Database Username: {{database.user}}, Password: {{database.password}}"
-    - name: Create Default User 
+    - name: Create Default User
+      when: false  
       user: 
         name: "{{default_user.name}}"
         password: "{{default_user.password |password_hash('sha512') }}"

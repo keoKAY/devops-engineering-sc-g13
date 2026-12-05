@@ -1,0 +1,6 @@
+default_user: 
+  name: local-agent 
+  password: local123
+database: 
+  user: local-admin 
+  password: local123 

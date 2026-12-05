@@ -1,0 +1,6 @@
+default_user: 
+  name: worker_group
+  password: local123
+database: 
+  user: workers_group
+  password: local123 

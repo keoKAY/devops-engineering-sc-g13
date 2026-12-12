@@ -1,0 +1,36 @@
+# Filename: nfs-server.yaml 
+- name: NFS Server Playbook 
+  hosts: localhost
+  become: true 
+  tasks: 
+    - name: Update APT packages 
+      apt: 
+        update_cache: true 
+    - name: Install NFS Kernel Server 
+      apt: 
+        name: nfs-kernel-server 
+        state: present
+    - name: Create NFS Directory 
+      file:  
+        path: "{{ nfs_server.mount_path}}"
+        state: directory
+        owner: "nobody"
+        group: "nogroup"
+        mode: "0777"
+    - name: Configure NFS Exports 
+    # blockinfile
+      lineinfile: 
+        path: /etc/exports
+        line: "{{ nfs_server.mount_path }} {{ item }}(rw,sync,no_subtree_check,no_root_squash)"
+        create: yes 
+        state: present 
+      loop: "{{nfs_client.ips}}"
+    - name: Apply Configurations 
+      command: exportfs -ra 
+    - name: Restart NFS Server 
+      systemd: 
+        name: nfs-kernel-server
+        state: restarted 
+        enabled: true 
+
+

@@ -1,0 +1,10 @@
+# mnt/nfs_shared : for the worker instances 
+
+services: 
+  spring-svc: 
+    container_name: spring-cont 
+    image: lyvanna544/spring-fileupload-itp:e95078e0
+    ports: 
+      - "8080:8080"
+    volumes: 
+      - "/mnt/nfs_shared/spring-app:/app/filestorage"

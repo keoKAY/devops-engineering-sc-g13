@@ -1,0 +1,6 @@
+- name: Debug Playbook 
+  hosts: localhost 
+  tasks: 
+    - name: IP of worker1 
+      debug: 
+        msg: "IP is : {{ worker1_ip }}"

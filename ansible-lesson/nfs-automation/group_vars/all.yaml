@@ -1,6 +1,8 @@
 # all is a group for all hosts 
 # If it's in the same gcp acc, should use internal IP
-# Public IP is not working by default 
+# Public IP is not working by default
+worker1_ip: "{{ hostvars['worker1']['ansible_host']}}"
+
 nfs_server: 
   ip: 10.148.0.3
   mount_path: /srv/nfs_shared

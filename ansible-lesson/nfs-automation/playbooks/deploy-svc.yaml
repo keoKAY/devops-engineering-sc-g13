@@ -1,0 +1,18 @@
+# Filename: deploy-svc.yaml
+- name: Deploy SVC Playbook 
+  hosts: worker2
+  vars: 
+    workspace: /home/kk/spring-app
+  tasks: 
+    - name: Create Workspace directory 
+      file: 
+        path: "{{ workspace }}"
+        state: directory 
+    - name: Copy Spring Compose to WS 
+      copy: 
+        src: ../config/spring-compose.yaml 
+        dest: "{{workspace}}/docker-compose.yaml"
+    - name: Start Service 
+      command: docker compose up -d 
+      args: 
+        chdir: "{{workspace }}"

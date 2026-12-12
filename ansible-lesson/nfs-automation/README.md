@@ -43,3 +43,10 @@ ansible-playbook playbooks/nfs-client.yaml
 ansible-playbook playbooks/nfs-main.yaml # Both server , client 
 -vvv
 ```
+
+
+- Installing more module from galaxy 
+
+```bash
+ansible-galaxy collection install community.docker
+```

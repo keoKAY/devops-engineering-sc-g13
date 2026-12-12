@@ -8,11 +8,30 @@
       file: 
         path: "{{ workspace }}"
         state: directory 
+      when: false 
     - name: Copy Spring Compose to WS 
       copy: 
         src: ../config/spring-compose.yaml 
         dest: "{{workspace}}/docker-compose.yaml"
+      when: false 
     - name: Start Service 
       command: docker compose up -d 
       args: 
         chdir: "{{workspace }}"
+      when: false # skip this task 
+
+  # using compose modules 
+    - name: Start Spring Service with Compose Module 
+      community.docker.docker_compose_v2: 
+        project_name: "spring-app-v2"
+        state: present 
+        definition: 
+          services: 
+            spring-svc2:
+              container_name: spring-cont-2
+              image: lyvanna544/spring-fileupload-itp:e95078e0
+              ports: 
+                - "8081:8080"
+              volumes: 
+               - "/mnt/nfs_shared/spring-app:/app/filestorage"
+              restart: always  

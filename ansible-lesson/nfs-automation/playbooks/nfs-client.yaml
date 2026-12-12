@@ -1,6 +1,6 @@
 # Filename: nfs-client.yaml
 - name: NFS Client Playbook 
-  hosts: nfs_client 
+  hosts: nfs-client 
   become: true 
   tasks: 
     - name: Update APT cache 

@@ -1,13 +1,14 @@
 # all is a group for all hosts 
 # If it's in the same gcp acc, should use internal IP
+# Public IP is not working by default 
 nfs_server: 
-  ip: 34.87.79.51
-  mount_path: /srv/nfs_shared34
+  ip: 10.148.0.3
+  mount_path: /srv/nfs_shared
   # if we use this , it's more dynamic and more resuable
   #ip:  "{{ hostvars['localhost']['ansible_default_ipv4']['address'] }}"
 nfs_client:
   mount_path: /mnt/nfs_shared
   ips: 
-    - 35.198.248.7
-    - 34.50.111.210
+    - 10.148.0.5
+    - 10.184.0.4
 

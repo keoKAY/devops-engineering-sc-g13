@@ -27,4 +27,5 @@ adc_file: ~/.config/gcloud/application_default_credentials.json
 ```bash 
 gcloud auth application-default login 
 ```
+> Machine that are not GCP instance , you will need to install gcloud first. 
 - Copy the link to google account to get the code and paste the code in vscode terminal 

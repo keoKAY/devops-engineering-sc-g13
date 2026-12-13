@@ -1,1 +1,2 @@
 ansible-lesson/iac-basic/vars/credential.yaml
+ansible-lesson/iac-prod/vars/credential.yaml

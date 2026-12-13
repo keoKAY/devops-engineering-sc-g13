@@ -38,4 +38,12 @@ ansible-playbook playbooks/demo-vault.yaml
  --vault-password-file vault-pass.txt 
 
 # password will be read from the vault-pass.txt file 
-```  
+```
+
+
+### Workign with GOogle cloud modules 
+- To get the adc file 
+```bash
+gcloud auth application-default login 
+~/.config/gcloud/application-default-credential.json
+```

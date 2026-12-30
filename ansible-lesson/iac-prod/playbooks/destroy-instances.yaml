@@ -4,10 +4,7 @@
   become: true 
   vars_files: 
     - ../vars/credential.yaml 
-
   tasks: 
-    
-
     - name: Delete All Instances 
       google.cloud.gcp_compute_instance:
         name: "{{item.name}}"

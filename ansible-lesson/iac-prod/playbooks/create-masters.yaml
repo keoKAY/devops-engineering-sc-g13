@@ -5,31 +5,9 @@
   become: true 
   vars_files: 
     - ../vars/credential.yaml 
-
   tasks: 
-    - name: Debug Vars 
-      debug:
-        msg: "Pub Path: {{ssh_public_key_path}}"
-    - name: Debug Machines that will created 
-      debug: 
-        msg: |
-          Machine Name : {{ item.name }}
-      loop: "{{machines_info}}"
-    # Read the content from path 
-    - name: Slurp the Pub Key 
-      slurp: 
-        src: "{{ssh_public_key_path}}"
-      register: ssh_pub_key # variable that stored pub key content 
- 
-    - name: Install Required Packages 
-      apt:
-        name:
-          - python3-requests
-          - python3-google-auth
-        state: present
-        update_cache: yes
-      
-
+    - name: GCP Common Tasks 
+      import_tasks: ../tasks/common/gcp-common.yaml 
     - name: Create Master Instances 
       google.cloud.gcp_compute_instance:
         name: "{{item.name}}"
@@ -63,7 +41,8 @@
             - http-server
             - https-server
       register: gcp_instances
-      when: item.name in ["master02", "master03"] 
+      #when: item.name in ["master02", "master03"] 
+      when: false 
       environment: 
         GOOGLE_APPLICATION_CREDENTIALS: "{{adc_file}}"
         GOOGLE_EXTERNAL_ACCOUNT_ALLOW_EXECUTABLES: "1"
